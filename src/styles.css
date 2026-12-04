@@ -1,19 +1,20 @@
 @import "tailwindcss";
 
 @font-face {
-  font-family: "Young Serif";
-  src: url("/fonts/young-serif-latin.woff2") format("woff2");
+  font-family: "Montserrat";
+  src: url("/fonts/montserrat-latin.woff2") format("woff2");
   font-style: normal;
-  font-weight: 400;
+  font-weight: 400 800;
   font-display: swap;
 }
 
 @theme {
+  --font-sans: "Montserrat", "Segoe UI", sans-serif;
   --color-ink: #122035;
   --color-paper: #f5f8fb;
   --color-accent: #287700;
 }
-:root { --lotus-spectrum: linear-gradient(90deg, #0054ba, #00aeef, #41a900, #ffce00, #ff6d00, #f50071, #7e069a); font-family: "Inter", "Segoe UI", sans-serif; color: var(--color-ink); background: var(--color-paper); }
+:root { --lotus-spectrum: linear-gradient(90deg, #0054ba, #00aeef, #41a900, #ffce00, #ff6d00, #f50071, #7e069a); font-family: var(--font-sans); color: var(--color-ink); background: var(--color-paper); }
 html { --header-height: 82px; scroll-padding-top: var(--header-height); }
 body { margin: 0; }
 a { text-decoration: none; }
@@ -25,7 +26,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .site-header { background: #fff; position: sticky; top: 0; z-index: 2; }
 .header-inner, .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .header-inner { min-height: calc(var(--header-height) - 3px); }
-.brand { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; font-family: Georgia, "Times New Roman", serif; color: #07519a; font-size: 23px; font-weight: 700; letter-spacing: -.04em; }
+.brand { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; color: #07519a; font-size: 23px; font-weight: 700; letter-spacing: -.04em; }
 .brand b { font-weight: inherit; color: #347f08; }
 .brand-name { display: grid; gap: 3px; line-height: 1.1; }
 .brand-marathi { font-family: "Noto Sans Devanagari", "Nirmala UI", Mangal, sans-serif; font-size: .875rem; line-height: 1.35; letter-spacing: 0; }
@@ -44,7 +45,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .eyebrow span { width: 20px; height: 2px; background: var(--color-accent); }
 .hero .eyebrow, .page-hero .eyebrow, .initiative .eyebrow { color: #b1e481; }
 h1,h2,h3,p { margin: 0; }
-h1,h2,h3 { font-family: "Young Serif", Georgia, serif; font-weight: 400; }
+h1,h2,h3 { font-weight: 700; }
 h1 { font-size: clamp(49px, 7.2vw, 105px); letter-spacing: -.075em; line-height: .99; margin-block: 20px 24px; }
 h1 span { color: #b1e481; }
 .hero-copy { color: #d6dfec; line-height: 1.65; max-width: 445px; font-size: clamp(16px, 2vw, 19px); }
