@@ -21,7 +21,7 @@ function Brand() {
     <img src="/bhuman-logo.png" alt="" width="48" height="48"/>
     <span className="brand-name">
       <span>Bhuman <b>Fortune</b><span className="sr-only"> home</span></span>
-      <span className="brand-marathi" lang="mr">भूमन <b>फॉर्च्यून</b></span>
+      <span className="brand-marathi" lang="mr">भूमन् <b>फॉर्च्यून</b></span>
     </span>
   </a>;
 }
