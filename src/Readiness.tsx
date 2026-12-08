@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { discoveryOptions, industryQuestions, readinessAreas } from './readinessData';
+import { isRatingQuestionId, ratingOptions } from './readinessOptions';
 
-const scale = ['Not implemented', 'Initial or manual', 'Developing', 'Established', 'Advanced', 'Optimised'];
 const maturity = ['Initial', 'Foundational', 'Developing', 'Advanced', 'Optimised'];
 const priorities: Record<string, string> = {
   A: 'Write down your top business objectives and define how you’ll measure them.',
@@ -22,13 +22,18 @@ const future = readinessAreas[12].questions;
 const industryOptions = ['Professional services', 'Other'];
 const quickQuestions = new Set(['A08', 'B02', 'C02', 'D01', 'E03', 'F01', 'G01', 'H01', 'I04', 'J02', 'K03', 'L03']);
 type Question = readonly [string, string];
+type RatingQuestion = readonly [keyof typeof ratingOptions, string];
 type Answers = Record<string, string>;
 
-function Rating({question, value, onChange}: {question: Question; value: string; onChange: (value: string) => void}) {
+function isRatingQuestion(question: Question): question is RatingQuestion {
+  return isRatingQuestionId(question[0]);
+}
+
+function Rating({question, value, onChange}: {question: RatingQuestion; value: string; onChange: (value: string) => void}) {
   return <label className="readiness-rating">{question[1]}
     <select name={question[0]} value={value} onChange={event => onChange(event.target.value)}>
       <option value="">Choose a response</option>
-      {scale.map((label, number) => <option key={label} value={number}>{number} · {label}</option>)}
+      {ratingOptions[question[0]].map((label, number) => <option key={label} value={number}>{number} · {label}</option>)}
       <option value="na">Not applicable</option>
       <option value="unsure">Not sure</option>
     </select>
@@ -65,8 +70,8 @@ export function Readiness() {
   const sections = [
     ...readinessAreas.slice(0, 12).map(area => ({
       ...area,
-      questions: (area.questions as readonly Question[]).filter(([id]) =>
-        full ? !/^A0[1-7]$/.test(id) : quickQuestions.has(id)),
+      questions: (area.questions as readonly Question[]).filter(isRatingQuestion)
+        .filter(([id]) => full || quickQuestions.has(id)),
     })),
     ...(industryArea ? [{...industryArea, title: industryArea.title + ' practices'}] : []),
   ];
