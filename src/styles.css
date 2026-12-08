@@ -249,6 +249,12 @@ h2, h3 { color: #07519a; }
 .secondary { color: #07519a; border-color: #7e9cbc; background: #fff; }
 .secondary:hover { background: #eaf3fd; }
 .button { border-radius: 8px; }
+.assessment-button {
+  color: #fff;
+  background: linear-gradient(110deg, #07519a, #216900, #a23f00, #82066a) 0 50% / 125% 100%;
+  transition: background-position .2s;
+}
+.assessment-button:hover { background-position: 100% 50%; }
 .page-hero { background: radial-gradient(ellipse at 90% 10%, #174b82, transparent 72%), #102b52; border-bottom: 3px solid #35b9ee; }
 .homepage-problem { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(20px, 5vw, 72px); align-items: start; background: #fff; border: 1px solid #dce7f3; border-inline-start: 4px solid #07519a; border-radius: 12px; padding: clamp(22px, 4vw, 44px); }
 .homepage-problem h2, .homepage-problem ul { margin-top: 0; }

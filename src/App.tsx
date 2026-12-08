@@ -123,7 +123,7 @@ function Home() {
         <div className="actions">
           <ContactLink label="Let’s Build a Brighter Tomorrow"/>
           <a className="button secondary" href="/offers">See our offers</a>
-          <a className="button secondary" href="/assessment">Assessment</a>
+          <a className="button assessment-button" href="/assessment">Assessment</a>
         </div>
       </div>
       <div className="hero-visual"><img src="/customer-consultation-logo.jpg" alt="A consultant shakes hands with a customer beside a laptop bearing the Bhuman Fortune lotus logo." width="1448" height="1086" fetchPriority="high"/></div>
