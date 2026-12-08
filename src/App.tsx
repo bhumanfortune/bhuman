@@ -120,7 +120,11 @@ function Home() {
             <span><strong>{title}</strong>{' '}<span>{description}</span></span>
           </li>
         )}</ul>
-        <div className="actions"><ContactLink label="Let’s Build a Brighter Tomorrow"/><a className="button secondary" href="/offers">See our offers</a></div>
+        <div className="actions">
+          <ContactLink label="Let’s Build a Brighter Tomorrow"/>
+          <a className="button secondary" href="/offers">See our offers</a>
+          <a className="button secondary" href="/assessment">Assessment</a>
+        </div>
       </div>
       <div className="hero-visual"><img src="/customer-consultation-logo.jpg" alt="A consultant shakes hands with a customer beside a laptop bearing the Bhuman Fortune lotus logo." width="1448" height="1086" fetchPriority="high"/></div>
     </div></section>
@@ -214,12 +218,12 @@ function Inner({path}: {path:string}) {
       </div></>}
       {path === '/solutions' && <div className="cards">{solutions.map(([name, body, href]) => <article className="card" key={name}><h3>{name}</h3><p>{body}</p><a className="text-link" href={href}>Explore service</a></article>)}</div>}
       {path === '/industries' && <Steps items={industries}/>}
-      {path === '/insights' && <><ChecklistSignup/><p className="readiness-insights"><a className="text-link" href="/readiness">Take the Business &amp; Digital Readiness Assessment</a></p><section className="content-section insights-list"><h2>Articles</h2><div className="cards">{articles.map(name => <article className="card" key={name}><h3>{name}</h3><p>Coming soon</p></article>)}</div></section></>}
-      {path === '/readiness' && <Readiness/>}
+      {path === '/insights' && <><ChecklistSignup/><p className="readiness-insights"><a className="text-link" href="/assessment">Take the Business &amp; Digital Readiness Assessment</a></p><section className="content-section insights-list"><h2>Articles</h2><div className="cards">{articles.map(name => <article className="card" key={name}><h3>{name}</h3><p>Coming soon</p></article>)}</div></section></>}
+      {path === '/assessment' && <Readiness/>}
       {path === '/contact' && <ContactDetails/>}
       {(path === '/privacy' || path === '/terms') && <LegalCopy privacy={path === '/privacy'}/>}
     </section>}
-    {!['/contact','/privacy','/terms','/readiness'].includes(path) && <ContactBanner/>}
+    {!['/contact','/privacy','/terms','/assessment'].includes(path) && <ContactBanner/>}
   </>;
 }
 
