@@ -4,6 +4,7 @@ import { contactEmail, industries, isPage, pages, services, solutions } from './
 import { core, coreIds, faq, headline, offers, principles, proofItems, setu, subheading, workSteps, articles, type CoreId } from './positioning';
 import { ChecklistSignup, ContactLink, CoreCards, LegalCopy, ServiceDetail, Steps, TextList } from './SiteSections';
 import { Readiness } from './Readiness';
+import { languages, loadCatalogue, translator, type AssessmentLanguage, type Catalogue, type Translate } from './readinessLanguage';
 
 const navigation = [['Services','/services'],['Offers','/offers'],['How We Work','/how-we-work'],['Insights','/insights'],['About','/about']];
 const servicePath = '/services/';
@@ -17,17 +18,17 @@ const heroBenefits = [
   [ChartNoAxesCombined, 'Deliver', 'Happiness to Customers'],
 ] as const;
 
-function Brand() {
-  return <a className="brand" href="/">
+function Brand({t}: {t: Translate}) {
+  return <a className="brand" href="/" aria-label={'Bhuman Fortune — ' + t('Home')}>
     <img src="/bhuman-logo.png" alt="" width="48" height="48"/>
     <span className="brand-name">
-      <span>Bhuman <b>Fortune</b><span className="sr-only"> home</span></span>
+      <span lang="en">Bhuman <b>Fortune</b></span>
       <span className="brand-marathi" lang="mr">भूमन् <b>फॉर्च्यून</b></span>
     </span>
   </a>;
 }
 
-function ServiceNavigation({path}: {path:string}) {
+function ServiceNavigation({path, t}: {path: string; t: Translate}) {
   const [expanded, setExpanded] = useState(false);
   const container = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -54,31 +55,31 @@ function ServiceNavigation({path}: {path:string}) {
       }
     }}>
     <div className="services-controls">
-      <a className="services-link" href="/services" aria-current={path === '/services' ? 'page' : undefined}>Services</a>
+      <a className="services-link" href="/services" aria-current={path === '/services' ? 'page' : undefined}>{t('Services')}</a>
       <button className="services-trigger" ref={trigger}
-        type="button" aria-label="Service pages" aria-expanded={expanded} aria-controls="services-dropdown"
+        type="button" aria-label={t('Service pages')} aria-expanded={expanded} aria-controls="services-dropdown"
         onClick={() => setExpanded(value => !value)}><ChevronDown size={16} aria-hidden="true"/></button>
     </div>
     <ul className="services-dropdown" id="services-dropdown" hidden={!expanded}
       onClick={event => { if (event.target instanceof Element && event.target.closest('a')) setExpanded(false); }}>
-      {coreIds.map(id => <li key={id}><a href={servicePath + id} aria-current={path === servicePath + id ? 'page' : undefined}>{core[id].name}</a></li>)}
-      {additionalServices.map(service => <li key={service.id}><a href={servicePath + '#' + service.id}>{service.label}</a></li>)}
-      <li className="services-overview"><a href="/services" aria-current={path === '/services' ? 'page' : undefined}>View all services</a></li>
+      {coreIds.map(id => <li key={id}><a href={servicePath + id} aria-current={path === servicePath + id ? 'page' : undefined}>{t(core[id].name)}</a></li>)}
+      {additionalServices.map(service => <li key={service.id}><a href={servicePath + '#' + service.id}>{t(service.label)}</a></li>)}
+      <li className="services-overview"><a href="/services" aria-current={path === '/services' ? 'page' : undefined}>{t('View all services')}</a></li>
     </ul>
   </div>;
 }
 
-function Header({path}: {path:string}) {
+function Header({path, t}: {path: string; t: Translate}) {
   const [open, setOpen] = useState(false);
   return <header className="site-header"><div className="shell header-inner">
-    <Brand/>
-    <button className="menu" type="button" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} aria-controls="main-nav" onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button>
-    <nav id="main-nav" aria-label="Main navigation" className={open ? 'nav open' : 'nav'}
+    <Brand t={t}/>
+    <button className="menu" type="button" aria-label={t(open ? 'Close navigation' : 'Open navigation')} aria-expanded={open} aria-controls="main-nav" onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button>
+    <nav id="main-nav" aria-label={t('Main navigation')} className={open ? 'nav open' : 'nav'}
       onClick={event => { if (event.target instanceof Element && event.target.closest('a')) setOpen(false); }}>
       {navigation.map(([label,href]) => href === '/services'
-        ? <ServiceNavigation key={href} path={path}/>
-        : <a key={href} href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
-      <ContactLink className="button header-cta"/>
+        ? <ServiceNavigation key={href} path={path} t={t}/>
+        : <a key={href} href={href} aria-current={path === href ? 'page' : undefined}>{t(label)}</a>)}
+      <ContactLink className="button header-cta" label={t('Contact us')}/>
     </nav>
   </div></header>;
 }
@@ -219,26 +220,78 @@ function Inner({path}: {path:string}) {
       {path === '/solutions' && <div className="cards">{solutions.map(([name, body, href]) => <article className="card" key={name}><h3>{name}</h3><p>{body}</p><a className="text-link" href={href}>Explore service</a></article>)}</div>}
       {path === '/industries' && <Steps items={industries}/>}
       {path === '/insights' && <><ChecklistSignup/><p className="readiness-insights"><a className="text-link" href="/assessment">Take the Business &amp; Digital Readiness Assessment</a></p><section className="content-section insights-list"><h2>Articles</h2><div className="cards">{articles.map(name => <article className="card" key={name}><h3>{name}</h3><p>Coming soon</p></article>)}</div></section></>}
-      {path === '/assessment' && <Readiness/>}
       {path === '/contact' && <ContactDetails/>}
       {(path === '/privacy' || path === '/terms') && <LegalCopy privacy={path === '/privacy'}/>}
     </section>}
-    {!['/contact','/privacy','/terms','/assessment'].includes(path) && <ContactBanner/>}
+    {!['/contact','/privacy','/terms'].includes(path) && <ContactBanner/>}
   </>;
 }
 
 export function App({path}: {path:string}) {
+  const assessment = path === '/assessment';
+  const [requested, setRequested] = useState<AssessmentLanguage>('en');
+  const [locale, setLocale] = useState<{language: AssessmentLanguage; catalogue: Catalogue}>({language: 'en', catalogue: {}});
+  const [languageError, setLanguageError] = useState(false);
+  const t = assessment ? translator(locale.language, locale.catalogue) : translator();
+
+  useEffect(() => {
+    if (!assessment) return;
+    try {
+      const saved = localStorage.getItem('assessment-language');
+      if (saved === 'hi' || saved === 'mr') setRequested(saved);
+    } catch {
+      // The switcher still works when browser storage is unavailable.
+    }
+  }, [assessment]);
+
+  useEffect(() => {
+    if (!assessment || requested === locale.language) return;
+    let active = true;
+    loadCatalogue(requested).then(catalogue => {
+      if (!active) return;
+      setLocale({language: requested, catalogue});
+      try {
+        localStorage.setItem('assessment-language', requested);
+      } catch {
+        // The selected language remains available for this visit.
+      }
+    }).catch(() => {
+      if (!active) return;
+      setLanguageError(true);
+      setRequested(locale.language);
+    });
+    return () => { active = false; };
+  }, [assessment, requested, locale.language]);
+
+  useEffect(() => {
+    if (!assessment) return;
+    const [title] = pages['/assessment'];
+    document.documentElement.lang = locale.language;
+    document.title = translator(locale.language, locale.catalogue)(title) + ' | Bhuman Fortune';
+  }, [assessment, locale]);
+
   useEffect(() => {
     if (path !== '/services') return;
     const anchor = location.hash.slice(1);
     if (anchor) document.getElementById(anchor)?.scrollIntoView();
   }, [path]);
   return <>
-    <a className="skip-link" href="#main">Skip to content</a><Header path={path}/>
-    <main id="main">{path === '/' ? <Home/> : <Inner path={path}/>}</main>
+    <a className="skip-link" href="#main">{t('Skip to content')}</a><Header path={path} t={t}/>
+    <main id="main">{assessment ? <>
+      <section className="page-hero"><div className="shell">
+        <div className="assessment-languages" role="group" aria-label={t('Assessment language')} aria-busy={requested !== locale.language}>
+          {(Object.keys(languages) as AssessmentLanguage[]).map(language =>
+            <button key={language} type="button" lang={language} aria-pressed={language === locale.language}
+              onClick={() => { setLanguageError(false); setRequested(language); }}>{languages[language]}</button>)}
+        </div>
+        {languageError && <p role="status">{t('That language couldn’t load. Please try again.')}</p>}
+        <h1>{t(pages['/assessment'][0])}</h1><p>{t(pages['/assessment'][1])}</p>
+      </div></section>
+      <section className="shell section"><Readiness t={t}/></section>
+    </> : path === '/' ? <Home/> : <Inner path={path}/>}</main>
     <footer className="footer"><div className="shell footer-inner">
-      <p>© {new Date().getUTCFullYear()} BHUMAN FORTUNE</p>
-      <nav aria-label="Legal"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms</a></nav>
+      <p lang="en">© {new Date().getUTCFullYear()} BHUMAN FORTUNE</p>
+      <nav aria-label={t('Legal')}><a href="/privacy">{t('Privacy Policy')}</a><a href="/terms">{t('Terms')}</a></nav>
     </div></footer>
   </>;
 }

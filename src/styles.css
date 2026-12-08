@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+:root:is([lang="hi"],[lang="mr"]) { font-family: "Noto Sans Devanagari", "Nirmala UI", Mangal, sans-serif; }
+.brand-name > [lang="en"] { font-family: var(--font-sans); }
+.assessment-languages { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.assessment-languages button { padding: 7px 14px; min-height: 40px; border: 1px solid #a6c0dc; border-radius: 6px; color: white; font-weight: 700; }
+.assessment-languages button[lang="en"] { font-family: var(--font-sans); }
+.assessment-languages button:is([lang="hi"],[lang="mr"]) { font-family: "Noto Sans Devanagari", "Nirmala UI", Mangal, sans-serif; }
+.assessment-languages button:hover { background: #214d78; }
+.assessment-languages button[aria-pressed="true"] { background: #fff; color: #102b52; border-color: #fff; }
 .readiness { max-width: 900px; margin-inline: auto; }
 .readiness-stack { display: grid; gap: 16px; }
 .readiness p { color: #40536c; }
