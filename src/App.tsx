@@ -3,6 +3,7 @@ import { ChartNoAxesCombined, ChevronDown, Cog, Lightbulb, Menu, Network, Users,
 import { contactEmail, industries, isPage, pages, services, solutions } from './content';
 import { core, coreIds, faq, headline, offers, principles, proofItems, setu, subheading, workSteps, articles, type CoreId } from './positioning';
 import { ChecklistSignup, ContactLink, CoreCards, LegalCopy, ServiceDetail, Steps, TextList } from './SiteSections';
+import { Readiness } from './Readiness';
 
 const navigation = [['Services','/services'],['Offers','/offers'],['How We Work','/how-we-work'],['Insights','/insights'],['About','/about']];
 const servicePath = '/services/';
@@ -213,11 +214,12 @@ function Inner({path}: {path:string}) {
       </div></>}
       {path === '/solutions' && <div className="cards">{solutions.map(([name, body, href]) => <article className="card" key={name}><h3>{name}</h3><p>{body}</p><a className="text-link" href={href}>Explore service</a></article>)}</div>}
       {path === '/industries' && <Steps items={industries}/>}
-      {path === '/insights' && <><ChecklistSignup/><section className="content-section insights-list"><h2>Articles</h2><div className="cards">{articles.map(name => <article className="card" key={name}><h3>{name}</h3><p>Coming soon</p></article>)}</div></section></>}
+      {path === '/insights' && <><ChecklistSignup/><p className="readiness-insights"><a className="text-link" href="/readiness">Take the Business &amp; Digital Readiness Assessment</a></p><section className="content-section insights-list"><h2>Articles</h2><div className="cards">{articles.map(name => <article className="card" key={name}><h3>{name}</h3><p>Coming soon</p></article>)}</div></section></>}
+      {path === '/readiness' && <Readiness/>}
       {path === '/contact' && <ContactDetails/>}
       {(path === '/privacy' || path === '/terms') && <LegalCopy privacy={path === '/privacy'}/>}
     </section>}
-    {!['/contact','/privacy','/terms'].includes(path) && <ContactBanner/>}
+    {!['/contact','/privacy','/terms','/readiness'].includes(path) && <ContactBanner/>}
   </>;
 }
 

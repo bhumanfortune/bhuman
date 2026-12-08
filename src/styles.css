@@ -1,5 +1,33 @@
 @import "tailwindcss";
 
+.readiness { max-width: 900px; margin-inline: auto; }
+.readiness-stack { display: grid; gap: 16px; }
+.readiness p { color: #40536c; }
+.readiness h2 { font-size: clamp(24px, 4vw, 34px); }
+.readiness h3 { font-size: 1.2rem; }
+.readiness-results { margin-top: 30px; }
+.readiness-results h2 { scroll-margin-top: 16px; }
+.readiness .readiness-choices { min-width: 0; }
+.readiness-choices legend { margin-bottom: 6px; font-size: .9rem; font-weight: 700; }
+.readiness-choices .consent-choice { margin-block: 4px; }
+.readiness .consent-choice { display: flex; align-items: flex-start; gap: 8px; }
+.readiness .consent-choice input { flex: none; width: 1rem; height: 1rem; margin: .2em 0 0; padding: 0; accent-color: #07519a; }
+.readiness-details summary { cursor: pointer; width: fit-content; color: #07519a; font-weight: 700; }
+.readiness-details > :not(summary) { margin-top: 16px; }
+.readiness-rating { display: grid; grid-template-columns: minmax(0, 1fr) minmax(185px, 38%); align-items: center; gap: 8px 20px; }
+.readiness .readiness-rating select { margin: 0; }
+.readiness .button:disabled { opacity: .65; cursor: default; }
+.readiness-score strong { font-size: 2rem; color: #07519a; margin-inline-end: 6px; }
+.readiness-area-scores { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 8px; }
+.readiness-area-scores > div { background: #edf4fa; border-radius: 5px; padding: 9px 12px; }
+.readiness-area-scores dt { font-weight: 700; }
+.readiness-area-scores dd { margin: 0; color: #40536c; font-size: .875rem; }
+.readiness-insights { margin-top: 20px; }
+.readiness-insights a { white-space: normal; }
+@media (max-width: 620px) {
+  .readiness-rating { grid-template-columns: 1fr; }
+}
+
 @font-face {
   font-family: "Montserrat";
   src: url("/fonts/montserrat-latin.woff2") format("woff2");

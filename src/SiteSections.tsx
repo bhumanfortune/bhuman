@@ -80,12 +80,13 @@ export function LegalCopy({privacy}: {privacy: boolean}) {
     {privacy ? <>
       <h2>Information we collect and why</h2>
       <p>When you submit an inquiry, we use your name, email, area of interest, message, and optional organisation to respond and follow up. When you request the checklist, we use your email to fulfil that request. Technical request information is processed to host and protect the website.</p>
+      <p>The readiness assessment calculates scores in your browser. If you request a consultation, we receive your scorecard, the assessment answers you provided, and your contact and business details so we can respond to that request.</p>
       <h2>Consent and withdrawal</h2>
       <p>You choose whether to share information through our forms. Checklist consent covers delivery and related follow-up. You may withdraw consent by emailing us. Withdrawal applies to future processing based on that consent.</p>
       <h2>Sharing and security</h2>
       <p>Cloudflare hosts and processes website requests, Resend sends form notifications, and Zoho hosts our business mailbox. We share information as needed for these services and when legally required. We use HTTPS and server-side form validation and restrict access to inquiry records.</p>
       <h2>Retention</h2>
-      <p>We keep inquiries and checklist requests for {legal.retention}, subject to legal retention requirements. We delete records when they are no longer needed or required.</p>
+      <p>We keep inquiries, checklist requests and submitted readiness consultations for {legal.retention}, subject to legal retention requirements. We delete records when they are no longer needed or required.</p>
       <h2>Your rights and grievances</h2>
       <p>Where applicable under India’s Digital Personal Data Protection Act, 2023 and its rules, you can request access to information about your data, correction, completion, updating or erasure, withdraw consent, raise a grievance, and nominate someone to exercise your rights in the event of death or incapacity. You may approach the Data Protection Board of India after using our grievance process, where applicable.</p>
     </> : <>

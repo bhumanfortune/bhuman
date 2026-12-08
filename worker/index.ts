@@ -69,12 +69,22 @@ async function contact(request: Request, env: ContactEnv) {
   const interest = value('interest');
   const message = value('message');
   const checklist = fields.kind === 'checklist';
+  const readiness = fields.kind === 'readiness';
+  const phone = value('phone');
+  const stall = value('stall');
+  const language = value('language');
+  const phoneDigits = phone.replace(/[^0-9]/g, '');
   const validEmail = email.length <= 254 && /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email);
   if (value('website')) return answer(400, 'Your inquiry could not be accepted.');
   if (checklist && (!validEmail || fields.consent !== 'yes')) {
     return answer(400, 'Enter a valid email and confirm consent for the checklist request.');
   }
-  if (!checklist && (!name || name.length > 120 || !validEmail || organization.length > 150 || !interests.has(interest) || message.length < 10 || message.length > 3000)) {
+  if (readiness && (fields.consent !== 'yes' || !name || name.length > 120 || !organization || organization.length > 150 ||
+    !/^\+?[0-9 ]{7,30}$/.test(phone) || phoneDigits.length < 7 || phoneDigits.length > 15 || (email && !validEmail) ||
+    stall.length > 30 || !['', 'English', 'Marathi', 'Hindi'].includes(language) || message.length < 10 || message.length > 9000)) {
+    return answer(400, 'Check your contact details and confirm consent to share your assessment.');
+  }
+  if (!checklist && !readiness && (!name || name.length > 120 || !validEmail || organization.length > 150 || !interests.has(interest) || message.length < 10 || message.length > 3000)) {
     return answer(400, 'Check the required fields and try again.');
   }
   const result = await fetch('https://api.resend.com/emails', {
@@ -82,10 +92,15 @@ async function contact(request: Request, env: ContactEnv) {
     headers:{Authorization:'Bearer ' + env.RESEND_API_KEY, 'Content-Type':'application/json'},
     signal:AbortSignal.timeout(8000),
     body:JSON.stringify({
-      from:env.CONTACT_FROM, to:[contactEmail], reply_to:email,
-      subject: checklist ? 'BHUMAN FORTUNE checklist request' : 'BHUMAN FORTUNE website inquiry',
+      from:env.CONTACT_FROM, to:[contactEmail], reply_to:email || undefined,
+      subject: readiness ? 'BHUMAN FORTUNE readiness consultation' : checklist ? 'BHUMAN FORTUNE checklist request' : 'BHUMAN FORTUNE website inquiry',
       text: checklist
         ? 'Please reply to ' + email + ' with the AI and Automation Readiness Checklist. The visitor consented to email about this request.'
+        : readiness ? [
+          'The visitor consented to share their assessment and be contacted about a consultation.',
+          'Business: ' + organization, 'Contact person: ' + name, 'Mobile: ' + phone, 'Email: ' + email,
+          'Expo stall: ' + stall, 'Preferred language: ' + language, '', message,
+        ].join('\n')
         : ['Name: ' + name, 'Email: ' + email, 'Organization: ' + organization, 'Interest: ' + interest, '', message].join('\n'),
     }),
   });
