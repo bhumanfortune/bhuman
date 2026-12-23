@@ -4,6 +4,7 @@ import { contactEmail, industries, isPage, pages, services, solutions } from './
 import { core, coreIds, faq, offers, principles, proofItems, setu, workSteps, articles, type CoreId } from './positioning';
 import { ChecklistSignup, ContactLink, CoreCards, LegalCopy, ServiceDetail, Steps, TextList, serviceHighlights } from './SiteSections';
 import { Readiness } from './Readiness';
+import { ServiceVisual } from './ServiceVisual';
 import { languages, loadCatalogue, translator, type AssessmentLanguage, type Catalogue, type Translate } from './readinessLanguage';
 
 const navigation = [['Services','/services'],['Offers','/offers'],['How We Work','/how-we-work'],['Insights','/insights'],['About','/about']];
@@ -98,13 +99,15 @@ function AlsoAvailable() {
   return <section className="also-services" aria-labelledby="also-available">
     <h2 id="also-available">Websites, branding, and creative support</h2>
     <div className="cards">{additionalServices.map(service => {
-      const {icon: Icon, outcome, examples} = serviceHighlights[service.id];
-      return <article className="card core-card" id={service.id} key={service.id} tabIndex={-1}>
-        <div className="tile"><Icon size={23} aria-hidden="true"/></div>
-        <h3>{service.label}</h3>
-        <p className="service-outcome">{outcome}.</p>
-        <TextList items={examples}/>
-        <ContactLink className="text-link" label={'Discuss ' + service.label} serviceId={service.id}/>
+      const {outcome, examples} = serviceHighlights[service.id];
+      return <article className="card core-card service-card-with-visual" id={service.id} key={service.id} tabIndex={-1}>
+        <div>
+          <h3>{service.label}</h3>
+          <p className="service-outcome">{outcome}.</p>
+          <TextList items={examples}/>
+          <ContactLink className="text-link" label={'Discuss ' + service.label} serviceId={service.id}/>
+        </div>
+        <ServiceVisual id={service.id}/>
       </article>;
     })}</div>
   </section>;

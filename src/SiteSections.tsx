@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { ArrowRight, CircuitBoard, GitBranch, Globe, Layers3, Palette } from 'lucide-react';
 import { contactEmail } from './content';
 import { checklistTitle, core, coreIds, legal, type CoreId } from './positioning';
+import { ServiceVisual } from './ServiceVisual';
 
 export function ContactLink({label = 'Contact us', className = 'button primary', serviceId}: {
   label?: string;
@@ -24,7 +25,7 @@ export function Steps({items, ordered = false}: {items: readonly (readonly [stri
 export const serviceHighlights = {
   'business-automation': {
     icon: GitBranch,
-    outcome: 'Cut manual work and speed up approvals',
+    outcome: 'Optimize manual work and speed up approvals',
     examples: ['Requests, approvals and reminders', 'Power Apps and Power Automate', 'Power BI reporting'],
   },
   'ai-enablement': {
@@ -65,13 +66,16 @@ export function CoreCards() {
 
 export function ServiceDetail({id}: {id: CoreId}) {
   const service = core[id];
-  return <div className="article service-copy">
-    <p>{service.intro}</p>
-    <h2>Problems we solve</h2><TextList items={service.problems}/>
-    <h2>What we build</h2><TextList items={service.builds}/>
-    {'extra' in service && <><h2>{service.extraTitle}</h2><TextList items={service.extra}/></>}
-    <h2>Typical benefits</h2><TextList items={service.benefits}/>
-    <h2>Who it’s for</h2><p>{service.audience}</p>
+  return <div className="service-detail-layout">
+    <div className="article"><p>{service.intro}</p></div>
+    <ServiceVisual id={id}/>
+    <div className="article service-copy">
+      <h2>Problems we solve</h2><TextList items={service.problems}/>
+      <h2>What we build</h2><TextList items={service.builds}/>
+      {'extra' in service && <><h2>{service.extraTitle}</h2><TextList items={service.extra}/></>}
+      <h2>Typical benefits</h2><TextList items={service.benefits}/>
+      <h2>Who it’s for</h2><p>{service.audience}</p>
+    </div>
   </div>;
 }
 
