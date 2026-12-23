@@ -34,39 +34,40 @@ function Brand({t}: {t: Translate}) {
 }
 
 function ServiceNavigation({path, t}: {path: string; t: Translate}) {
-  const [expanded, setExpanded] = useState(false);
+  const [menu, setMenu] = useState<'closed' | 'hover' | 'open'>('closed');
+  const expanded = menu !== 'closed';
   const container = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!expanded) return;
     function closeOutside(event: PointerEvent) {
-      if (!container.current?.contains(event.target as Node)) setExpanded(false);
+      if (!container.current?.contains(event.target as Node)) setMenu('closed');
     }
     document.addEventListener('pointerdown', closeOutside);
     return () => document.removeEventListener('pointerdown', closeOutside);
   }, [expanded]);
 
   return <div className="services-navigation" ref={container}
-    onPointerEnter={event => { if (event.pointerType === 'mouse' && window.matchMedia('(min-width: 1121px)').matches) setExpanded(true); }}
-    onPointerLeave={event => { if (event.pointerType === 'mouse' && !event.currentTarget.contains(document.activeElement)) setExpanded(false); }}
-    onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setExpanded(false); }}
+    onPointerEnter={event => { if (!expanded && event.pointerType === 'mouse' && window.matchMedia('(min-width: 1121px)').matches) setMenu('hover'); }}
+    onPointerLeave={event => { if (event.pointerType === 'mouse' && !event.currentTarget.contains(document.activeElement)) setMenu('closed'); }}
+    onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setMenu('closed'); }}
     onKeyDown={event => {
       if (event.key === 'Escape' && expanded) {
         event.preventDefault();
         event.stopPropagation();
         trigger.current?.focus();
-        setExpanded(false);
+        setMenu('closed');
       }
     }}>
     <div className="services-controls">
       <a className="services-link" href="/services" aria-current={path === '/services' ? 'page' : undefined}>{t('Services')}</a>
       <button className="services-trigger" ref={trigger}
         type="button" aria-label={t('Service pages')} aria-expanded={expanded} aria-controls="services-dropdown"
-        onClick={() => setExpanded(value => !value)}><ChevronDown size={16} aria-hidden="true"/></button>
+        onClick={() => setMenu(value => value === 'open' ? 'closed' : 'open')}><ChevronDown size={16} aria-hidden="true"/></button>
     </div>
     <ul className="services-dropdown" id="services-dropdown" hidden={!expanded}
-      onClick={event => { if (event.target instanceof Element && event.target.closest('a')) setExpanded(false); }}>
+      onClick={event => { if (event.target instanceof Element && event.target.closest('a')) setMenu('closed'); }}>
       {serviceMenu.map(({id, label, href}) => {
         const {icon: Icon, outcome} = serviceHighlights[id];
         return <li key={id}><a className="service-menu-link" href={href} aria-current={path === href ? 'page' : undefined}>
@@ -133,8 +134,8 @@ function Home() {
   return <>
     <section className="hero"><div className="shell hero-inner">
       <div>
-        <h1 className="positioning-headline">Your Problems.<br/>Our Solutions.<br/><span>A Happier You.</span></h1>
-        <p className="hero-copy">Purposeful IT services that solve real challenges and create lasting value.</p>
+        <h1 className="positioning-headline">Your Problems. Our Solutions.<br/><span>A Happier You.</span></h1>
+        <p className="hero-copy">We help teams automate routine work, use AI and keep projects on track.</p>
         <ul className="hero-benefits">{heroBenefits.map(([Icon, title, description]) =>
           <li key={title}>
             <Icon size={30} aria-hidden="true"/>
@@ -153,7 +154,7 @@ function Home() {
     </div></section>
     <section className="shell section"><div className="homepage-problem">
       <h2>Most automation and AI projects stall for the same reasons.</h2>
-      <div><TextList items={['Work still runs on spreadsheets and email.', 'AI pilots never reach daily use.', 'Tools get built with no owner, security, or audit trail.']}/>
+      <div><TextList items={['Teams still track requests across spreadsheets and email.', 'AI pilots never become part of daily work.', 'New tools lack a clear owner, access controls or an audit trail.']}/>
       <p>We fix the process first, add AI where it genuinely pays off, and build governance in from day one.</p></div>
     </div></section>
     <section className="shell section content-section"><h2>Why Bhuman Fortune</h2><Steps items={principles}/></section>
@@ -241,7 +242,7 @@ function Inner({path}: {path:string}) {
         </div>
         <CoreCards/><AlsoAvailable/>
         <div className="card services-next-step">
-          <div><h2>Not sure where to start?</h2><p>Share one workflow or project you want to improve, or take the free Assessment to identify your priorities.</p></div>
+          <div><h2>Not sure where to start?</h2><p>Tell us about a workflow or project you want to improve, or take the free assessment to identify your priorities.</p></div>
           <div className="actions"><ContactLink label="Discuss your project"/><a className="button secondary" href="/assessment">Take the Assessment</a></div>
         </div>
       </>}
@@ -251,7 +252,7 @@ function Inner({path}: {path:string}) {
           <TextList items={deliverables}/>
         </article>)}</div>}
       {path === '/how-we-work' && <><section className="content-section cares-section" aria-labelledby="cares-heading"><h2 id="cares-heading">The CARES approach</h2><Steps items={workSteps} ordered/></section><div className="article"><h2>Our commitments</h2>
-        <TextList items={['Fixed scope and price before work starts.', 'Plain-language reporting throughout the engagement.', 'Honest advice about what is worth doing.', 'Your data stays yours.']}/>
+        <TextList items={['We agree on the scope and price with you before work starts.', 'We report progress in plain language.', 'We tell you which changes are worth pursuing and why.', 'Your data stays yours.']}/>
       </div></>}
       {path === '/solutions' && <div className="cards">{solutions.map(([name, body, href]) => <article className="card" key={name}><h3>{name}</h3><p>{body}</p><a className="text-link" href={href}>Explore service</a></article>)}</div>}
       {path === '/industries' && <Steps items={industries}/>}
