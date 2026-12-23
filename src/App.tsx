@@ -20,7 +20,7 @@ const heroBenefits = [
 
 function Brand({t}: {t: Translate}) {
   return <a className="brand" href="/" aria-label={'Bhuman Fortune — ' + t('Home')}>
-    <img src="/bhuman-logo.png" alt="" width="48" height="48"/>
+    <img src="/bft-logo.png" alt="" width="48" height="48"/>
     <span className="brand-name">
       <span lang="en">Bhuman <b>Fortune</b></span>
       <span className="brand-marathi" lang="mr">भूमन् <b>फॉर्च्यून</b></span>
