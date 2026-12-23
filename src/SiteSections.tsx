@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useId, useState, type FormEvent, type ReactNode } from 'react';
 import { ArrowRight, CircuitBoard, GitBranch, Globe, Layers3, Palette } from 'lucide-react';
 import { contactEmail } from './content';
 import { checklistTitle, core, coreIds, legal, type CoreId } from './positioning';
@@ -58,10 +58,32 @@ export function CoreCards() {
       <div className="tile"><Icon size={23} aria-hidden="true"/></div>
       <h3>{service.name}</h3>
       <p className="service-outcome">{outcome}.</p>
-      <TextList items={examples}/>
+      <details className="service-examples"><summary>What we offer</summary><TextList items={examples}/></details>
       <a className="text-link" href={'/services/' + id}>Explore {service.name}<ArrowRight size={16} aria-hidden="true"/></a>
     </article>;
   })}</div>;
+}
+
+export function Topics({label, items, horizontal = false}: {
+  label: string;
+  items: {title: string; note?: string; body: ReactNode}[];
+  horizontal?: boolean;
+}) {
+  const [active, setActive] = useState(0);
+  const prefix = useId();
+  return <div className={horizontal ? 'topics horizontal' : 'topics'}>
+    <div className="topic-buttons" role="group" aria-label={label}>
+      {items.map(({title,note}, i) => <button key={title} type="button"
+        aria-pressed={active === i} aria-controls={prefix+i} onClick={() => setActive(i)}>
+        <span>{title}</span>{note && <small>{note}</small>}
+      </button>)}
+    </div>
+    <div aria-live="polite" className="topic-body card">
+      {items.map(({title,body}, i) => <section key={title} id={prefix+i} hidden={active !== i}>
+        <h2>{title}</h2>{body}
+      </section>)}
+    </div>
+  </div>;
 }
 
 export function ServiceDetail({id}: {id: CoreId}) {
@@ -69,13 +91,13 @@ export function ServiceDetail({id}: {id: CoreId}) {
   return <div className="service-detail-layout">
     <div className="article"><p>{service.intro}</p></div>
     <ServiceVisual id={id}/>
-    <div className="article service-copy">
-      <h2>Problems we solve</h2><TextList items={service.problems}/>
-      <h2>What we build</h2><TextList items={service.builds}/>
-      {'extra' in service && <><h2>{service.extraTitle}</h2><TextList items={service.extra}/></>}
-      <h2>Typical benefits</h2><TextList items={service.benefits}/>
-      <h2>Who it’s for</h2><p>{service.audience}</p>
-    </div>
+    <Topics horizontal label={service.name} items={[
+      {title:'Problems we solve', body:<TextList items={service.problems}/>},
+      {title:'What we build', body:<TextList items={service.builds}/>},
+      ...('extra' in service ? [{title:service.extraTitle, body:<TextList items={service.extra}/>}] : []),
+      {title:'Typical benefits', body:<TextList items={service.benefits}/>},
+      {title:'Who it’s for', body:<p>{service.audience}</p>},
+    ]}/>
   </div>;
 }
 
@@ -115,7 +137,7 @@ export function ChecklistSignup() {
 }
 
 export function LegalCopy({privacy}: {privacy: boolean}) {
-  return <div className="article">
+  return <div className="article legal-copy">
     <p><strong>Legal review required before launch.</strong> A lawyer must review this page before publication.</p>
     <h2>{privacy ? 'Who handles your data' : 'Who operates this website'}</h2>
     <p>{legal.name} operates Bhuman Fortune from {legal.address}. GST number {legal.gst}.</p>

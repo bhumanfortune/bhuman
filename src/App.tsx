@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowRight, ChartNoAxesCombined, ChevronDown, Cog, Gauge, Lightbulb, Menu, Network, Users, X } from 'lucide-react';
 import { contactEmail, industries, isPage, pages, services, solutions } from './content';
 import { core, coreIds, faq, offers, principles, proofItems, setu, workSteps, articles, type CoreId } from './positioning';
-import { ChecklistSignup, ContactLink, CoreCards, LegalCopy, ServiceDetail, Steps, TextList, serviceHighlights } from './SiteSections';
+import { ChecklistSignup, ContactLink, CoreCards, LegalCopy, ServiceDetail, Steps, TextList, Topics, serviceHighlights } from './SiteSections';
 import { Readiness } from './Readiness';
 import { ServiceVisual } from './ServiceVisual';
 import { languages, loadCatalogue, translator, type AssessmentLanguage, type Catalogue, type Translate } from './readinessLanguage';
@@ -26,7 +26,7 @@ const heroBenefits = [
 
 function Brand({t}: {t: Translate}) {
   return <a className="brand" href="/" aria-label={'Bhuman Fortune — ' + t('Home')}>
-    <img src="/bft-logo.png" alt="" width="48" height="48"/>
+    <img src="/bft-logo-blue.png" alt="" width="48" height="48"/>
     <span className="brand-name">
       <span lang="en">Bhuman <b>Fortune</b></span>
       <span className="brand-marathi" lang="mr">भूमन् <b>फॉर्च्यून</b></span>
@@ -106,7 +106,7 @@ function AlsoAvailable() {
         <div>
           <h3>{service.label}</h3>
           <p className="service-outcome">{outcome}.</p>
-          <TextList items={examples}/>
+          <details className="service-examples"><summary>What we offer</summary><TextList items={examples}/></details>
           <ContactLink className="text-link" label={'Discuss ' + service.label} serviceId={service.id}/>
         </div>
         <ServiceVisual id={service.id}/>
@@ -150,7 +150,9 @@ function Home() {
         </div>
       </div>
       <a className="hero-visual" href="/assessment">
-        <img src="/assessment-preview.jpg" alt="Open the Business Readiness Assessment. The preview shows a sample question about customer enquiries and a scorecard with improvement priorities and a 90-day roadmap." width="1448" height="1086" fetchPriority="high"/>
+        <strong>Business Readiness Assessment <ArrowRight size={20} aria-hidden="true"/></strong>
+        <span><small>Sample question</small>How do you track customer enquiries?</span>
+        <span><small>Your readiness scorecard</small>Improvement priorities and a 90-day roadmap</span>
       </a>
     </div></section>
     <div className="shell home-summary">
@@ -201,7 +203,7 @@ function Contact() {
   }
   return <form id="contact-form" className="contact-form card" action="/api/contact" method="post" onSubmit={submit}>
     <div className="form-grid"><label>Name <input name="name" required maxLength={120} autoComplete="name"/></label><label>Work email <input name="email" type="email" required maxLength={254} autoComplete="email"/></label></div>
-    <label>Organization <span>(optional)</span><input name="organization" maxLength={150} autoComplete="organization"/></label>
+    <div className="form-grid"><label>Organization <span>(optional)</span><input name="organization" maxLength={150} autoComplete="organization"/></label>
     <label>Area of interest
       <select ref={interest} name="interest" required defaultValue="">
         <option value="" disabled>Select an area</option>
@@ -209,8 +211,8 @@ function Contact() {
         {additionalServices.map(service => <option key={service.id} value={service.name}>{service.label}</option>)}
         <option>Other</option>
       </select>
-    </label>
-    <label>How can we help?<textarea rows={6} name="message" minLength={10} maxLength={3000} required/></label>
+    </label></div>
+    <label>How can we help?<textarea rows={3} name="message" minLength={10} maxLength={3000} required/></label>
     <div hidden><label>Website<input name="website" autoComplete="off" tabIndex={-1}/></label></div>
     <p className="form-note">Share only the information needed for your inquiry. See our <a href="/privacy">privacy notice</a>.</p>
     <button className="button primary" disabled={state.busy}>{state.busy ? 'Sending…' : 'Send inquiry'}</button>
@@ -224,9 +226,9 @@ function ContactDetails() {
       <p>We reply within one working day.</p>
       <p><a className="text-link" href={'mailto:' + contactEmail}>{contactEmail}</a></p>
     </div><Contact/></div>
-    <section className="faq"><h2>Frequently asked questions</h2>
+    <details className="faq"><summary>Frequently asked questions</summary>
       {faq.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}
-    </section>
+    </details>
   </>;
 }
 
@@ -250,16 +252,15 @@ function Inner({path}: {path:string}) {
         </div>
       </>}
       {coreServiceId && <ServiceDetail id={coreServiceId}/>}
-      {path === '/offers' && <div className="cards">{offers.map(([name, duration, deliverables]) =>
-        <article className="card" key={name}><h2>{name}</h2><p>{duration}</p><h3>Deliverables</h3>
-          <TextList items={deliverables}/>
-        </article>)}</div>}
-      {path === '/how-we-work' && <><section className="content-section cares-section" aria-labelledby="cares-heading"><h2 id="cares-heading">The CARES approach</h2><Steps items={workSteps} ordered/></section><div className="article"><h2>Our commitments</h2>
+      {path === '/offers' && <Topics label="Choose an offer" items={offers.map(([title,note,items]) => ({
+        title, note, body:<><h3>Deliverables</h3><TextList items={items}/></>
+      }))}/>}
+      {path === '/how-we-work' && <><section className="content-section cares-section" aria-labelledby="cares-heading"><h2 id="cares-heading">The CARES approach</h2><Topics horizontal label="CARES" items={workSteps.map(([title,text]) => ({title,body:<p>{text}</p>}))}/></section><div className="article commitments"><h2>Our commitments</h2>
         <TextList items={['We agree on the scope and price with you before work starts.', 'We report progress in plain language.', 'We tell you which changes are worth pursuing and why.', 'Your data stays yours.']}/>
       </div></>}
       {path === '/solutions' && <div className="cards">{solutions.map(([name, body, href]) => <article className="card" key={name}><h3>{name}</h3><p>{body}</p><a className="text-link" href={href}>Explore service</a></article>)}</div>}
       {path === '/industries' && <Steps items={industries}/>}
-      {path === '/insights' && <><ChecklistSignup/><p className="readiness-insights"><a className="text-link" href="/assessment">Take the Business &amp; Digital Readiness Assessment</a></p><section className="content-section insights-list"><h2>Articles</h2><div className="cards">{articles.map(name => <article className="card" key={name}><h3>{name}</h3><p>Coming soon</p></article>)}</div></section></>}
+      {path === '/insights' && <div className="insights-layout"><div><ChecklistSignup/><p className="readiness-insights"><a className="text-link" href="/assessment">Take the Business &amp; Digital Readiness Assessment</a></p></div><section className="insights-list"><h2>Articles coming soon</h2><TextList items={articles}/></section></div>}
       {path === '/contact' && <ContactDetails/>}
       {(path === '/privacy' || path === '/terms') && <LegalCopy privacy={path === '/privacy'}/>}
     </section>}
@@ -317,7 +318,7 @@ export function App({path}: {path:string}) {
   }, [path]);
   return <>
     <a className="skip-link" href="#main">{t('Skip to content')}</a><Header path={path} t={t}/>
-    <main id="main" className={path === '/' ? 'home' : undefined}>{assessment ? <>
+    <main id="main" className={path === '/' ? 'home' : 'inner'} data-page={path}>{assessment ? <>
       <section className="page-hero"><div className="shell">
         <div className="assessment-languages" role="group" aria-label={t('Assessment language')} aria-busy={requested !== locale.language}>
           {(Object.keys(languages) as AssessmentLanguage[]).map(language =>

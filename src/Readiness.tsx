@@ -201,12 +201,13 @@ export function Readiness({t}: {t: Translate}) {
       <section aria-labelledby="readiness-checklist" className="readiness-stack">
         <h2 id="readiness-checklist">{t('Readiness checklist')}</h2>
         <p aria-live="polite">{t('{answered} of {total} rating questions answered. {scored} will count towards your score.', counts)}</p>
-        {sections.map(area => <details className="card readiness-details" key={area.id} open={full ? undefined : true}>
+        <div className="readiness-areas">
+        {sections.map(area => <details className="card readiness-details" key={area.id} name="readiness-area">
           <summary>{areaTitle(area, t)}</summary>
           <div className="contact-form">{area.questions.map(question => <Rating key={question[0]} question={question} t={t}
             value={answers[question[0]] ?? ''} onChange={value => setAnswers(previous => ({...previous, [question[0]]: value}))}/>)}</div>
         </details>)}
-        {full && <details className="card readiness-details">
+        {full && <details className="card readiness-details" name="readiness-area">
           <summary>{t('Future business requirements')}</summary>
           <div className="contact-form">
             <label>{t(future[0][1])}<textarea name="M01" rows={2} maxLength={400}/></label>
@@ -219,6 +220,7 @@ export function Readiness({t}: {t: Translate}) {
             <p>{t(future[5][1])} {t('You can request one after viewing your scorecard.')}</p>
           </div>
         </details>}
+        </div>
         <p>{t('Give at least one response from 0 to 5 to generate a scorecard. Your answers stay on this page unless you choose to share them.')}</p>
         <button className="button primary" disabled={index === null}>{t('View my scorecard')}</button>
       </section>
