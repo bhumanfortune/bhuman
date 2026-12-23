@@ -127,7 +127,9 @@ function Home() {
           <a className="button assessment-button" href="/assessment">Assessment</a>
         </div>
       </div>
-      <div className="hero-visual"><img src="/customer-consultation-logo.jpg" alt="A consultant shakes hands with a customer beside a laptop bearing the Bhuman Fortune lotus logo." width="1448" height="1086" fetchPriority="high"/></div>
+      <a className="hero-visual" href="/assessment">
+        <img src="/assessment-preview.jpg" alt="Open the Business Readiness Assessment. The preview shows a sample question about customer enquiries and a scorecard with improvement priorities and a 90-day roadmap." width="1448" height="1086" fetchPriority="high"/>
+      </a>
     </div></section>
     <section className="shell section"><div className="homepage-problem">
       <h2>Most automation and AI projects stall for the same reasons.</h2>
