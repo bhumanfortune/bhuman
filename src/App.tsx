@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { ArrowRight, ChartNoAxesCombined, ChevronDown, Cog, Lightbulb, Menu, Network, Users, X } from 'lucide-react';
+import { ArrowRight, ChartNoAxesCombined, ChevronDown, Cog, Gauge, Lightbulb, Menu, Network, Users, X } from 'lucide-react';
 import { contactEmail, industries, isPage, pages, services, solutions } from './content';
 import { core, coreIds, faq, offers, principles, proofItems, setu, workSteps, articles, type CoreId } from './positioning';
 import { ChecklistSignup, ContactLink, CoreCards, LegalCopy, ServiceDetail, Steps, TextList, serviceHighlights } from './SiteSections';
@@ -19,6 +19,7 @@ const serviceMenu = [
 const heroBenefits = [
   [Lightbulb, 'Solve', 'Challenges'],
   [Cog, 'Provide', 'Purposeful Services'],
+  [Gauge, 'Enhance', 'Productivity'],
   [Users, 'Empower', 'Your Business'],
   [ChartNoAxesCombined, 'Deliver', 'Happiness to Customers'],
 ] as const;
@@ -136,7 +137,7 @@ function Home() {
       <div>
         <h1 className="positioning-headline">Your Problems. Our Solutions.<br/><span>A Happier You.</span></h1>
         <p className="hero-copy">We help teams automate routine work, use AI and keep projects on track.</p>
-        <ul className="hero-benefits">{heroBenefits.map(([Icon, title, description]) =>
+        <ul className="hero-benefits" aria-label="SPEED">{heroBenefits.map(([Icon, title, description]) =>
           <li key={title}>
             <Icon size={30} aria-hidden="true"/>
             <span><strong>{title}</strong>{' '}<span>{description}</span></span>

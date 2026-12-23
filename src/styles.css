@@ -258,10 +258,11 @@ h2, h3 { color: #07519a; }
 .hero .actions { margin-top: 14px; gap: 10px; }
 .hero .button { min-height: 44px; padding: 10px 14px; }
 .positioning-headline span { color: #07519a; }
-.hero-benefits { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 14px 0 0; }
-.hero-benefits li { display: grid; align-content: start; justify-items: center; gap: 6px; text-align: center; line-height: 1.25; }
-.hero-benefits strong { display: block; font-size: 1rem; font-weight: 750; }
-.hero-benefits li > span > span { display: block; max-inline-size: 12ch; margin-inline: auto; font-size: .875rem; font-weight: 400; color: #40536c; text-wrap: balance; }
+.hero-benefits { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 14px 0 0; }
+.hero-benefits li { display: grid; align-content: start; justify-items: center; gap: 3px; text-align: center; line-height: 1.25; }
+.hero-benefits strong { display: block; font-size: 1rem; font-weight: 750; color: #102746; }
+.hero-benefits strong::first-letter { font-size: 1.35rem; font-weight: 850; color: #0054a6; }
+.hero-benefits li > span > span { display: block; max-inline-size: 14ch; margin-inline: auto; font-size: .875rem; font-weight: 550; color: #243d5b; text-wrap: balance; }
 .hero-benefits svg { color: #07519a; width: 24px; height: 24px; }
 .hero-benefits li:nth-child(even) svg { color: #287700; }
 .hero-visual { position: relative; isolation: isolate; border-radius: 18px; overflow: hidden; background: #0d2c55; box-shadow: 0 19px 44px #0a366827; }
@@ -324,9 +325,8 @@ h2, h3 { color: #07519a; }
   .hero-inner { grid-template-columns: minmax(0, 1fr) 28%; }
   .positioning-headline { font-size: 1.875rem; margin-bottom: 4px; }
   .hero-benefits, .hero .actions { margin-top: 8px; }
-  .hero-benefits li { display: flex; align-items: center; gap: 8px; text-align: left; }
-  .hero-benefits svg { flex: none; }
-  .hero-benefits li > span > span { max-inline-size: none; }
+  .hero-benefits li { gap: 0; }
+  .hero-benefits svg { width: 20px; height: 20px; }
 }
 @media (min-width: 960px) and (max-height: 630px) {
   .home-summary { --space: 6px; }
@@ -426,6 +426,10 @@ h2, h3 { color: #07519a; }
   .hero-inner, .homepage-problem { grid-template-columns: 1fr; }
   .hero-visual { width: min(100%, 370px); justify-self: center; }
 }
-@media (max-width: 480px) {
-  .hero-benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 620px), (min-width: 821px) and (max-width: 959px) {
+  .hero-benefits { grid-template-columns: 1fr; }
+  .hero-benefits li { display: flex; gap: 10px; align-items: center; text-align: left; }
+  .hero-benefits svg { flex: none; }
+  .hero-benefits strong { display: inline-block; }
+  .hero-benefits li > span > span { display: inline; }
 }
