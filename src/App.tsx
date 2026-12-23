@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { ArrowRight, ChartNoAxesCombined, ChevronDown, Cog, Gauge, Lightbulb, Menu, Network, Users, X } from 'lucide-react';
+import { ArrowRight, ChartNoAxesCombined, ChevronDown, Cog, Gauge, Lightbulb, Menu, Moon, Network, Sun, Users, X } from 'lucide-react';
 import { contactEmail, industries, isPage, pages, services, solutions } from './content';
 import { core, coreIds, faq, offers, principles, proofItems, setu, workSteps, articles, type CoreId } from './positioning';
 import { ChecklistSignup, ContactLink, CoreCards, LegalCopy, ServiceDetail, Steps, TextList, Topics, serviceHighlights } from './SiteSections';
@@ -84,6 +84,30 @@ function ServiceNavigation({path, t}: {path: string; t: Translate}) {
 
 function Header({path, t}: {path: string; t: Translate}) {
   const [open, setOpen] = useState(false);
+  const [dark, setDark] = useState(false);
+
+  useEffect(() => {
+    try {
+      if (localStorage.getItem('bhuman-theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+        setDark(true);
+      }
+    } catch {
+      // The theme switch also works without browser storage.
+    }
+  }, []);
+
+  function toggleTheme() {
+    const nextTheme = dark ? 'light' : 'dark';
+    setDark(!dark);
+    document.documentElement.dataset.theme = nextTheme;
+    try {
+      localStorage.setItem('bhuman-theme', nextTheme);
+    } catch {
+      // The current page still uses the selected theme.
+    }
+  }
+
   return <header className="site-header"><div className="shell header-inner">
     <Brand t={t}/>
     <button className="menu" type="button" aria-label={t(open ? 'Close navigation' : 'Open navigation')} aria-expanded={open} aria-controls="main-nav" onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button>
@@ -92,8 +116,11 @@ function Header({path, t}: {path: string; t: Translate}) {
       {navigation.map(([label,href]) => href === '/services'
         ? <ServiceNavigation key={href} path={path} t={t}/>
         : <a key={href} href={href} aria-current={path === href ? 'page' : undefined}>{t(label)}</a>)}
-      <ContactLink className="button header-cta" label={t('Contact us')}/>
     </nav>
+      <button type="button" className="theme-switch" aria-label={t('Dark mode')} aria-pressed={dark} onClick={toggleTheme}>
+        {dark ? <Sun size={18} aria-hidden="true"/> : <Moon size={18} aria-hidden="true"/>}
+        <span aria-hidden="true">{t(dark ? 'Light mode' : 'Dark mode')}</span>
+      </button>
   </div></header>;
 }
 
@@ -332,7 +359,7 @@ export function App({path}: {path:string}) {
     </> : path === '/' ? <Home/> : <Inner path={path}/>}</main>
     <footer className="footer"><div className="shell footer-inner">
       <p lang="en">© {new Date().getUTCFullYear()} BHUMAN FORTUNE</p>
-      <nav aria-label={t('Legal')}><a href="/privacy">{t('Privacy Policy')}</a><a href="/terms">{t('Terms')}</a></nav>
+      <nav aria-label={t('Footer navigation')}>{['/about','/assessment','/privacy','/terms'].includes(path) && <a href="/contact/#contact-form">{t('Contact us')}</a>}<a href="/privacy">{t('Privacy Policy')}</a><a href="/terms">{t('Terms')}</a></nav>
     </div></footer>
   </>;
 }

@@ -70,8 +70,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .nav { display: flex; align-items: center; gap: clamp(14px, 2.1vw, 30px); font-size: 13px; font-weight: 650; }
 .nav > a:not(.button):hover, .nav > a[aria-current=page]:not(.button) { color: #07519a; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 16px; width: fit-content; border-radius: 5px; padding: 13px 18px; min-height: 47px; font-size: 14px; font-weight: 750; border: 1px solid transparent; transition: background .2s; }
-.header-cta { color: white; background: #07519a; padding: 10px 14px; min-height: 41px; font-size: 13px; }
-.header-cta:hover { background: #063e79; }
 .primary { background: var(--color-accent); color: white; }
 .primary:hover { background: #10385f; }
 .secondary { border-color: #8190a4; color: white; background: #10203966; }
@@ -529,3 +527,49 @@ summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
   .inner > .section { padding-block: 12px; }
   .inner .banner-inner { padding-block: 6px; }
 }
+
+.theme-switch { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; min-width: 44px; padding-inline: 10px; border: 1px solid #a6c0dc; border-radius: 8px; color: var(--blue); font-size: .8125rem; font-weight: 700; white-space: nowrap; }
+.theme-switch:hover { background: var(--blue-wash); }
+@media (min-width: 1121px) { .header-inner > .nav { margin-inline-start: auto; } }
+@media (max-width: 1120px) {
+  .header-inner { gap: 6px; }
+  .header-inner > .menu { margin-inline-start: auto; flex: none; }
+  .theme-switch > span { display: none; }
+}
+@media (max-width: 400px) {
+  .header-inner .brand { font-size: 1.05rem; gap: 5px; }
+  .header-inner .brand img { width: 34px; height: 34px; }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #0b1526;
+  --color-ink: #edf4ff;
+  --color-accent: #1b57a5;
+  --dark-surface: #14243c;
+  --dark-raised: #1d3453;
+  --dark-border: #476380;
+  --dark-link: #97c7ff;
+  --dark-muted: #c4d3e8;
+}
+[data-theme="dark"] :is(.site-header,.nav.open,.services-dropdown,.skip-link,.card,.homepage-problem,.topic-buttons button,.service-visual-steps li,.hero-visual > span,.secondary,.contact-form input,.contact-form select,.contact-form textarea) {
+  background: var(--dark-surface);
+  color: var(--color-ink);
+  border-color: var(--dark-border);
+}
+[data-theme="dark"] :is(.contact-banner,.hero-visual,.service-visual,.readiness-area-scores > div) {
+  background: var(--dark-raised);
+  color: var(--color-ink);
+  border-color: var(--dark-border);
+}
+[data-theme="dark"] .hero { background: linear-gradient(120deg,#112540,var(--color-paper)); border-color: var(--dark-border); }
+[data-theme="dark"] :is(.brand,.theme-switch,h2,h3,.hero .eyebrow,.positioning-headline span,.hero-benefits svg,.text-link,.services-overview a,.service-menu-arrow,.service-visual figcaption,.service-examples summary,.inner .faq > summary,.readiness-details summary,.readiness-score strong,.hero-visual small,.hero-visual svg,.service-visual-steps svg,.form-status.error) { color: var(--dark-link); }
+[data-theme="dark"] .brand b { color: #a9dc88; }
+[data-theme="dark"] :is(.positioning-headline,.hero-benefits strong,.homepage-problem strong) { color: var(--color-ink); }
+[data-theme="dark"] .hero-benefits strong::first-letter { color: var(--dark-link); }
+[data-theme="dark"] :is(.hero-copy,.card p,.article p,.copy-list,.banner-inner p,.home-summary p,.core-card .service-outcome,.hero-benefits li > span > span,.service-menu-copy > span,.faq p,.readiness p,.readiness-area-scores dd) { color: var(--dark-muted); }
+[data-theme="dark"] :is(.tile,.core-card .tile,.service-menu-icon,.secondary:hover,.theme-switch:hover,.topic-buttons button:hover,.services-dropdown a:hover,.services-dropdown a:focus-visible) { background: var(--dark-raised); color: var(--dark-link); }
+[data-theme="dark"] :is(.nav > a:not(.button):hover,.nav > a[aria-current=page]:not(.button),.services-link:hover,.services-link[aria-current=page],.services-trigger:hover,.services-trigger[aria-expanded=true]) { color: var(--dark-link); }
+[data-theme="dark"] .topic-buttons button[aria-pressed=true] { background: var(--color-accent); color: white; }
+[data-theme="dark"] .theme-switch { border-color: var(--dark-border); }
+[data-theme="dark"] :focus-visible { outline-color: var(--dark-link); }
