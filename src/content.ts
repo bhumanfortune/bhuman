@@ -152,7 +152,7 @@ export const pages = {
   '/services/ai-enablement': [core['ai-enablement'].name, core['ai-enablement'].tagline],
   '/services/delivery-excellence': [core['delivery-excellence'].name, core['delivery-excellence'].tagline],
   '/offers': ['Offers', 'Explore five fixed-scope automation, AI, governance, and support offers.'],
-  '/how-we-work': ['How We Work', 'See how Bhuman Fortune uses CARES to capture the problem, assess readiness, recommend a plan, execute it, and support your team.'],
+  '/how-we-work': ['How We Work', 'Explore Bhuman Fortune’s CARES approach to consulting, advisory, research, experimentation, delivery, education, and ongoing support.'],
   '/solutions': ['Solutions', 'Explore digital presence, business automation, AI adoption, project delivery, and creative communication.'],
   '/industries': ['Industries', 'Supporting startups, SMEs, manufacturers, service organizations, educators, creators, NGOs, and enterprise teams.'],
   '/initiatives': ['Bhuman Setu', 'A pilot to help nearby small businesses pool demand, share capacity, and exchange surplus.'],

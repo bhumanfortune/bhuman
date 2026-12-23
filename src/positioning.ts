@@ -65,11 +65,11 @@ export const principles = [
   ['Human-centred', 'Design with the people who do the work and keep human review where it matters.'],
 ] as const;
 export const workSteps = [
-  ['C · Capture', 'Discover how the work happens today. Capture the problem, who it affects, and what better would look like.'],
-  ['A · Assess', 'Review the workflow, data readiness, security requirements, and expected value.'],
-  ['R · Recommend', 'Explain what to automate, where AI could help, and what to leave for later. Agree on scope and price before work starts.'],
-  ['E · Execute', 'Explore options, experiment with a pilot, and measure results with users. Deliver the agreed solution with documentation and training.'],
-  ['S · Support', 'Help owners take over, review feedback, and agree on improvements or ongoing support.'],
+  ['C · Consulting', 'We work with your team to understand how the business runs and where it gets stuck. Together, we identify the causes of delays, repeated work, or missed opportunities and define what a successful change would look like.'],
+  ['A · Advisory', 'We help you decide which opportunities to pursue, what they require, and in what order to tackle them. We weigh expected value, effort, and risk, then recommend a plan with clear priorities, responsibilities, and measures of success.'],
+  ['R · Research', 'We investigate open questions in business, AI, and IT. Our research can explore how organisations work, how a technology behaves, or what a new method or product could make possible. We examine existing knowledge, gather evidence, and run experiments where useful. We document what we learn and the questions that remain open.'],
+  ['E · Experiment, Explore, Execute and Education', 'We explore possible approaches and run focused experiments to find out what works in practice. When a pilot proves useful, we build and roll out the solution with the right controls. We document how it works and train the people who will use and maintain it.'],
+  ['S · Services and Support', 'We help keep your applications, automations, and AI solutions working as your business changes. That can include monitoring, troubleshooting, tuning, and upgrades. We use feedback from the people doing the work to prioritise improvements.'],
 ] as const;
 export const articles = [
   'How to choose your first workflow to automate',
