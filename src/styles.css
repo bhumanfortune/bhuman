@@ -63,7 +63,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .header-inner, .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .header-inner { min-height: calc(var(--header-height) - 3px); }
 .brand { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; color: #07519a; font-size: 23px; font-weight: 700; letter-spacing: -.04em; }
-.brand b { font-weight: inherit; color: #1054a8; }
+.brand b { font-weight: inherit; color: #347f08; }
 .brand-name { display: grid; gap: 3px; line-height: 1.1; }
 .brand-marathi { font-family: "Noto Sans Devanagari", "Nirmala UI", Mangal, sans-serif; font-size: .875rem; line-height: 1.35; letter-spacing: 0; }
 .brand img { border-radius: 6px; background: white; object-fit: contain; }
