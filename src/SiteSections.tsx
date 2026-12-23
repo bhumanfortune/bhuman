@@ -1,10 +1,15 @@
 import { useState, type FormEvent } from 'react';
-import { CircuitBoard, GitBranch, Layers3 } from 'lucide-react';
+import { ArrowRight, CircuitBoard, GitBranch, Globe, Layers3, Palette } from 'lucide-react';
 import { contactEmail } from './content';
 import { checklistTitle, core, coreIds, legal, type CoreId } from './positioning';
 
-export function ContactLink({label = 'Contact us', className = 'button primary'}: {label?: string; className?: string}) {
-  return <a className={className} href="/contact/#contact-form">{label}</a>;
+export function ContactLink({label = 'Contact us', className = 'button primary', serviceId}: {
+  label?: string;
+  className?: string;
+  serviceId?: keyof typeof serviceHighlights;
+}) {
+  const query = serviceId ? '?interest=' + serviceId : '';
+  return <a className={className} href={'/contact/' + query + '#contact-form'}>{label}</a>;
 }
 
 export function TextList({items}: {items: readonly string[]}) {
@@ -16,12 +21,45 @@ export function Steps({items, ordered = false}: {items: readonly (readonly [stri
   return <List className="cards process-grid">{items.map(([name, body]) => <li className="card" key={name}><h3>{name}</h3><p>{body}</p></li>)}</List>;
 }
 
+export const serviceHighlights = {
+  'business-automation': {
+    icon: GitBranch,
+    outcome: 'Cut manual work and speed up approvals',
+    examples: ['Requests, approvals and reminders', 'Power Apps and Power Automate', 'Power BI reporting'],
+  },
+  'ai-enablement': {
+    icon: CircuitBoard,
+    outcome: 'Find answers and process documents faster',
+    examples: ['Assistants that use approved information', 'Document review and processing', 'AI pilots and team training'],
+  },
+  'delivery-excellence': {
+    icon: Layers3,
+    outcome: 'Keep projects on track with clear ownership',
+    examples: ['Project delivery plans and milestones', 'Risk and dependency tracking', 'Stakeholder reporting'],
+  },
+  'digital-launch': {
+    icon: Globe,
+    outcome: 'Make it easier for customers to find you',
+    examples: ['Business websites and landing pages', 'Online catalogues and e-commerce', 'Website maintenance'],
+  },
+  'creative-studio': {
+    icon: Palette,
+    outcome: 'Showcase what you do with clear design',
+    examples: ['Brand and presentation design', 'Brochures and digital artwork', 'Reusable business templates'],
+  },
+} as const;
+
 export function CoreCards() {
-  const icons = {'business-automation': GitBranch, 'ai-enablement': CircuitBoard, 'delivery-excellence': Layers3};
   return <div className="cards">{coreIds.map(id => {
     const service = core[id];
-    const Icon = icons[id];
-    return <article className="card core-card" key={id} id={id}><div className="tile"><Icon size={23} aria-hidden="true"/></div><h3>{service.name}</h3><p>{service.outcome}</p><a className="text-link" href={'/services/' + id}>Explore {service.name}</a></article>;
+    const {icon: Icon, outcome, examples} = serviceHighlights[id];
+    return <article className="card core-card" key={id} id={id}>
+      <div className="tile"><Icon size={23} aria-hidden="true"/></div>
+      <h3>{service.name}</h3>
+      <p className="service-outcome">{outcome}.</p>
+      <TextList items={examples}/>
+      <a className="text-link" href={'/services/' + id}>Explore {service.name}<ArrowRight size={16} aria-hidden="true"/></a>
+    </article>;
   })}</div>;
 }
 

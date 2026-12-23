@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { ChartNoAxesCombined, ChevronDown, Cog, Lightbulb, Menu, Network, Users, X } from 'lucide-react';
+import { ArrowRight, ChartNoAxesCombined, ChevronDown, Cog, Lightbulb, Menu, Network, Users, X } from 'lucide-react';
 import { contactEmail, industries, isPage, pages, services, solutions } from './content';
-import { core, coreIds, faq, headline, offers, principles, proofItems, setu, subheading, workSteps, articles, type CoreId } from './positioning';
-import { ChecklistSignup, ContactLink, CoreCards, LegalCopy, ServiceDetail, Steps, TextList } from './SiteSections';
+import { core, coreIds, faq, offers, principles, proofItems, setu, workSteps, articles, type CoreId } from './positioning';
+import { ChecklistSignup, ContactLink, CoreCards, LegalCopy, ServiceDetail, Steps, TextList, serviceHighlights } from './SiteSections';
 import { Readiness } from './Readiness';
 import { languages, loadCatalogue, translator, type AssessmentLanguage, type Catalogue, type Translate } from './readinessLanguage';
 
@@ -11,6 +11,10 @@ const servicePath = '/services/';
 const additionalServices = services
   .filter(service => service.id === 'digital-launch' || service.id === 'creative-studio')
   .map(service => ({...service, label: service.name.replace(/^Bhuman /, '')}));
+const serviceMenu = [
+  ...coreIds.map(id => ({id, label: core[id].name, href: servicePath + id})),
+  ...additionalServices.map(({id, label}) => ({id, label, href: servicePath + '#' + id})),
+];
 const heroBenefits = [
   [Lightbulb, 'Solve', 'Challenges'],
   [Cog, 'Provide', 'Purposeful Services'],
@@ -62,9 +66,15 @@ function ServiceNavigation({path, t}: {path: string; t: Translate}) {
     </div>
     <ul className="services-dropdown" id="services-dropdown" hidden={!expanded}
       onClick={event => { if (event.target instanceof Element && event.target.closest('a')) setExpanded(false); }}>
-      {coreIds.map(id => <li key={id}><a href={servicePath + id} aria-current={path === servicePath + id ? 'page' : undefined}>{t(core[id].name)}</a></li>)}
-      {additionalServices.map(service => <li key={service.id}><a href={servicePath + '#' + service.id}>{t(service.label)}</a></li>)}
-      <li className="services-overview"><a href="/services" aria-current={path === '/services' ? 'page' : undefined}>{t('View all services')}</a></li>
+      {serviceMenu.map(({id, label, href}) => {
+        const {icon: Icon, outcome} = serviceHighlights[id];
+        return <li key={id}><a className="service-menu-link" href={href} aria-current={path === href ? 'page' : undefined}>
+          <span className="service-menu-icon"><Icon size={19} aria-hidden="true"/></span>
+          <span className="service-menu-copy"><strong>{t(label)}</strong><span>{t(outcome)}</span></span>
+          <ArrowRight size={16} className="service-menu-arrow" aria-hidden="true"/>
+        </a></li>;
+      })}
+      <li className="services-overview"><a href="/services" aria-current={path === '/services' ? 'page' : undefined}>{t('View all services')}<ArrowRight size={16} aria-hidden="true"/></a></li>
     </ul>
   </div>;
 }
@@ -86,10 +96,17 @@ function Header({path, t}: {path: string; t: Translate}) {
 
 function AlsoAvailable() {
   return <section className="also-services" aria-labelledby="also-available">
-      <h2 id="also-available">Also available</h2><p>Websites, branding, and creative support.</p>
-      <div className="cards">{additionalServices.map(service =>
-        <article className="card" id={service.id} key={service.id}><h3>{service.name}</h3><p>{service.tagline}</p><p>{service.summary.split('\n').slice(1).join(' ')}</p></article>
-      )}</div>
+    <h2 id="also-available">Websites, branding, and creative support</h2>
+    <div className="cards">{additionalServices.map(service => {
+      const {icon: Icon, outcome, examples} = serviceHighlights[service.id];
+      return <article className="card core-card" id={service.id} key={service.id} tabIndex={-1}>
+        <div className="tile"><Icon size={23} aria-hidden="true"/></div>
+        <h3>{service.label}</h3>
+        <p className="service-outcome">{outcome}.</p>
+        <TextList items={examples}/>
+        <ContactLink className="text-link" label={'Discuss ' + service.label} serviceId={service.id}/>
+      </article>;
+    })}</div>
   </section>;
 }
 
@@ -101,11 +118,11 @@ function Initiative() {
   </div><div className="initiative-art" aria-hidden="true"><Network size={105} strokeWidth={0.7}/></div></div></section>;
 }
 
-function ContactBanner({home = false}: {home?: boolean}) {
+function ContactBanner({home = false, serviceId}: {home?: boolean; serviceId?: CoreId}) {
   return <section className="contact-banner"><div className="shell banner-inner">
     <div><h2>{home ? 'Not sure where to start?' : 'Let’s talk about your next project.'}</h2>
     {home && <p>Tell us about one of your processes. We’ll tell you honestly whether automation or AI is worth pursuing.</p>}</div>
-    <ContactLink/>
+    <ContactLink label={serviceId ? 'Discuss ' + core[serviceId].name : undefined} serviceId={serviceId}/>
   </div></section>;
 }
 
@@ -145,8 +162,11 @@ function Home() {
 function Contact() {
   const interest = useRef<HTMLSelectElement>(null);
   useEffect(() => {
-    if (new URLSearchParams(location.search).get('interest') === 'setu' && interest.current) {
-      interest.current.value = 'Other';
+    const requestedInterest = new URLSearchParams(location.search).get('interest');
+    const selectedService = services.find(service => service.id === requestedInterest);
+    if (interest.current) {
+      if (requestedInterest === 'setu') interest.current.value = 'Other';
+      else if (selectedService) interest.current.value = selectedService.name;
     }
     if (location.hash === '#contact-form') document.getElementById('contact-form')?.scrollIntoView();
   }, []);
@@ -206,12 +226,23 @@ function ContactDetails() {
 function Inner({path}: {path:string}) {
   if (!isPage(path)) return <section className="shell section"><h1>Page not found</h1><a className="text-link" href="/">Back to home</a></section>;
   const [title, description] = pages[path];
+  const coreServiceId = coreIds.find(id => path === servicePath + id);
   if (path === '/about') return <section className="page-hero"><div className="shell"><h1>About</h1></div></section>;
   return <>
     <section className="page-hero"><div className="shell"><h1>{title}{path !== '/contact' && <span>.</span>}</h1><p>{description}</p></div></section>
     {path === '/initiatives' ? <Initiative/> : <section className="shell section">
-      {path === '/services' && <><div className="article services-intro"><h2>{headline}</h2><p>{subheading}</p></div><CoreCards/><AlsoAvailable/></>}
-      {coreIds.some(id => path === servicePath + id) && <ServiceDetail id={path.slice(servicePath.length) as CoreId}/>}
+      {path === '/services' && <>
+        <div className="article services-intro">
+          <h2>What would you like to improve?</h2>
+          <p>Tell us where work gets stuck. We can help you automate routine tasks, put AI to work, or give a complex project a clear delivery plan.</p>
+        </div>
+        <CoreCards/><AlsoAvailable/>
+        <div className="card services-next-step">
+          <div><h2>Not sure where to start?</h2><p>Share one workflow or project you want to improve, or take the free Assessment to identify your priorities.</p></div>
+          <div className="actions"><ContactLink label="Discuss your project"/><a className="button secondary" href="/assessment">Take the Assessment</a></div>
+        </div>
+      </>}
+      {coreServiceId && <ServiceDetail id={coreServiceId}/>}
       {path === '/offers' && <div className="cards">{offers.map(([name, duration, deliverables]) =>
         <article className="card" key={name}><h2>{name}</h2><p>{duration}</p><h3>Deliverables</h3>
           <TextList items={deliverables}/>
@@ -225,7 +256,7 @@ function Inner({path}: {path:string}) {
       {path === '/contact' && <ContactDetails/>}
       {(path === '/privacy' || path === '/terms') && <LegalCopy privacy={path === '/privacy'}/>}
     </section>}
-    {!['/contact','/privacy','/terms'].includes(path) && <ContactBanner/>}
+    {!['/contact','/privacy','/terms','/services'].includes(path) && <ContactBanner serviceId={coreServiceId}/>}
   </>;
 }
 
