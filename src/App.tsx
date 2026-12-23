@@ -125,7 +125,7 @@ function Initiative() {
 function ContactBanner({home = false, serviceId}: {home?: boolean; serviceId?: CoreId}) {
   return <section className="contact-banner"><div className="shell banner-inner">
     <div><h2>{home ? 'Not sure where to start?' : 'Let’s talk about your next project.'}</h2>
-    {home && <p>Tell us about one of your processes. We’ll tell you honestly whether automation or AI is worth pursuing.</p>}</div>
+    {home && <p>Tell us about one task. We’ll help you decide whether automation or AI is worth it.</p>}</div>
     <ContactLink label={serviceId ? 'Discuss ' + core[serviceId].name : undefined} serviceId={serviceId}/>
   </div></section>;
 }
@@ -152,12 +152,14 @@ function Home() {
         <img src="/assessment-preview.jpg" alt="Open the Business Readiness Assessment. The preview shows a sample question about customer enquiries and a scorecard with improvement priorities and a 90-day roadmap." width="1448" height="1086" fetchPriority="high"/>
       </a>
     </div></section>
-    <section className="shell section"><div className="homepage-problem">
-      <h2>Most automation and AI projects stall for the same reasons.</h2>
-      <div><TextList items={['Teams still track requests across spreadsheets and email.', 'AI pilots never become part of daily work.', 'New tools lack a clear owner, access controls or an audit trail.']}/>
-      <p>We fix the process first, add AI where it genuinely pays off, and build governance in from day one.</p></div>
-    </div></section>
-    <section className="shell section content-section"><h2>Why Bhuman Fortune</h2><Steps items={principles}/></section>
+    <div className="shell home-summary">
+      <section className="homepage-problem">
+        <h2>Why automation and AI projects stall</h2>
+        <p>Requests get lost in email, pilots go unused and tools lack clear owners.
+          <strong> We fix the process first, define responsibilities and use AI where it adds value.</strong></p>
+      </section>
+      <section className="home-values"><h2>Why Bhuman Fortune</h2><Steps items={principles}/></section>
+    </div>
     {proofItems.length > 0 && <section className="shell section"><h2>Case studies and credentials</h2><TextList items={proofItems}/></section>}
     <ContactBanner home/>
   </>;
@@ -314,7 +316,7 @@ export function App({path}: {path:string}) {
   }, [path]);
   return <>
     <a className="skip-link" href="#main">{t('Skip to content')}</a><Header path={path} t={t}/>
-    <main id="main">{assessment ? <>
+    <main id="main" className={path === '/' ? 'home' : undefined}>{assessment ? <>
       <section className="page-hero"><div className="shell">
         <div className="assessment-languages" role="group" aria-label={t('Assessment language')} aria-busy={requested !== locale.language}>
           {(Object.keys(languages) as AssessmentLanguage[]).map(language =>

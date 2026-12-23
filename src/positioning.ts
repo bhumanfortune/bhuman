@@ -59,10 +59,10 @@ export const offers = [
 ] as const;
 
 export const principles = [
-  ['Practical', 'We start with a task that costs your team time and agree on how to measure improvement.'],
-  ['Governed', 'We define who owns each solution, who can access it and how to maintain it.'],
-  ['Transparent', 'We explain what the work includes, what it costs and which decisions need your input.'],
-  ['Human-centred', 'We design with the people who do the work and keep them involved in important decisions.'],
+  ['Practical', 'We measure how much time each change saves.'],
+  ['Governed', 'We define who owns each tool and who can use it.'],
+  ['Transparent', 'We agree on scope and cost before work begins.'],
+  ['Human-centred', 'We design with the people who use the tools.'],
 ] as const;
 export const workSteps = [
   ['C · Consulting', 'We work with your team to understand how the business runs and where it gets stuck. Together, we identify the causes of delays, repeated work, or missed opportunities and define what a successful change would look like.'],
